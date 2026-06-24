@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정적 (Café Jungjeok) — 프리미엄 감성 에스프레소 바</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+KR:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'Noto Serif KR', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cafe: {
+                            bg: '#FAF8F5',       /* Warm Cream */
+                            dark: '#221D1A',     /* Deep Espresso */
+                            accent: '#A98A62',   /* Antique Gold */
+                            muted: '#7A6E67',    /* Warm Gray */
+                            light: '#EFECE6'     /* Soft Gray */
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.5s ease-out forwards',
+                        'slide-up': 'slideUp 1s ease-out forwards',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A98A62;
+            border-radius: 4px;
+        }
+        /* Custom Audio Waves Visualizer */
+        .wave-bar {
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes bounce {
+            0% { transform: scaleY(0.3); }
+            100% { transform: scaleY(1); }
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(169, 138, 98, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-cafe-bg text-cafe-dark font-sans overflow-x-hidden selection:bg-cafe-accent selection:text-white">
+
+    <!-- Translucent Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-cafe-bg/70 border-b border-cafe-accent/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="font-serif tracking-[0.3em] text-xl font-bold text-cafe-dark hover:text-cafe-accent transition-colors duration-300">
+                JUNGJEOK
+                <span class="block text-[8px] tracking-[0.6em] font-sans text-cafe-accent mt-0.5 text-center">정 적</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-10 text-xs tracking-widest font-medium uppercase text-cafe-dark/80">
+                <a href="#about" class="hover:text-cafe-accent transition-colors duration-300">philosophy</a>
+                <a href="#menu" class="hover:text-cafe-accent transition-colors duration-300">curated menu</a>
+                <a href="#taste-quiz" class="hover:text-cafe-accent transition-colors duration-300">coffee test</a>
+                <a href="#space" class="hover:text-cafe-accent transition-colors duration-300">our space</a>
+                <a href="#reservation" class="bg-cafe-dark text-cafe-bg px-5 py-2.5 rounded-full hover:bg-cafe-accent hover:text-white transition-all duration-300 font-serif tracking-widest">Reserve</a>
+            </div>
+
+            <!-- Hamburger menu for mobile -->
+            <button onclick="toggleMobileMenu()" class="md:hidden flex flex-col justify-between h-5 w-6 text-cafe-dark focus:outline-none" aria-label="Toggle Menu">
+                <span class="h-0.5 w-full bg-cafe-dark transition-transform duration-300" id="bar1"></span>
+                <span class="h-0.5 w-3/4 bg-cafe-dark self-end transition-opacity duration-300" id="bar2"></span>
+                <span class="h-0.5 w-full bg-cafe-dark transition-transform duration-300" id="bar3"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu" class="hidden fixed inset-0 top-20 bg-cafe-bg/95 z-40 backdrop-blur-lg flex-col items-center justify-center space-y-8 text-lg font-serif tracking-widest transition-all duration-300">
+            <a href="#about" onclick="toggleMobileMenu()" class="hover:text-cafe-accent transition-colors">Philosophy</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="hover:text-cafe-accent transition-colors">Curated Menu</a>
+            <a href="#taste-quiz" onclick="toggleMobileMenu()" class="hover:text-cafe-accent transition-colors">Coffee Test</a>
+            <a href="#space" onclick="toggleMobileMenu()" class="hover:text-cafe-accent transition-colors">Our Space</a>
+            <a href="#reservation" onclick="toggleMobileMenu()" class="bg-cafe-dark text-cafe-bg px-8 py-3 rounded-full font-sans tracking-widest text-sm">Reserve</a>
+        </div>
+    </nav>
+
+    <!-- Floating Ambient Sound Bar -->
+    <div class="fixed bottom-6 right-6 z-40 bg-cafe-dark text-cafe-bg p-3.5 rounded-full shadow-2xl flex items-center space-x-3 border border-cafe-accent/30 backdrop-blur-md">
+        <div class="flex flex-col items-end pr-1 pl-2">
+            <span class="text-[9px] tracking-wider text-cafe-accent uppercase font-serif">Cafe Ambient</span>
+            <span id="ambientStatus" class="text-[10px] text-cafe-bg/70">Sound Off</span>
+        </div>
+        <button onclick="toggleAmbient()" class="w-10 h-10 rounded-full bg-cafe-accent hover:bg-cafe-accent/80 flex items-center justify-center transition-all duration-300 focus:outline-none" id="ambientBtn" title="고요한 빗소리 & 화롯가 소리 켜기">
+            <i class="fa-solid fa-play text-xs text-cafe-dark" id="playIcon"></i>
+        </button>
+        <div class="hidden flex items-end space-x-0.5 h-6 px-1" id="visualizer">
+            <span class="wave-bar w-0.5 h-full bg-cafe-accent origin-bottom" style="animation-delay: 0.1s"></span>
+            <span class="wave-bar w-0.5 h-4 bg-cafe-accent origin-bottom" style="animation-delay: 0.4s"></span>
+            <span class="wave-bar w-0.5 h-full bg-cafe-accent origin-bottom" style="animation-delay: 0.2s"></span>
+            <span class="wave-bar w-0.5 h-3 bg-cafe-accent origin-bottom" style="animation-delay: 0.6s"></span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden">
+        <!-- Background Decorative Elements -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-multiply" style="background-image: url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&q=80&w=1200');"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-cafe-accent/5 filter blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-cafe-accent/10 filter blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 py-12">
+            <!-- Hero Text Block -->
+            <div class="lg:col-span-7 flex flex-col justify-center space-y-8 animate-slide-up">
+                <span class="text-cafe-accent font-serif tracking-[0.4em] uppercase text-xs md:text-sm font-semibold">SLOW BREWED TIME IN STILLNESS</span>
+                <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl leading-tight text-cafe-dark font-light">
+                    바쁜 일상 속,<br>
+                    <span class="font-normal text-cafe-accent font-serif text-glow">온전한 정적</span>을<br>
+                    마주하는 시간.
+                </h1>
+                <p class="text-cafe-muted text-sm md:text-base leading-relaxed max-w-xl font-light">
+                    카페 정적(靜寂)은 단순히 커피를 파는 곳이 아닌, 소란스러운 하루를 잠재울 수 있는 침묵과 따뜻한 아날로그의 가치를 전하는 공간입니다. 시그니처 에스프레소 한 잔과 함께 온전한 마인드풀니스를 경험하세요.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-5 pt-4">
+                    <a href="#reservation" class="px-8 py-4 bg-cafe-dark text-cafe-bg hover:bg-cafe-accent hover:shadow-xl transition-all duration-300 rounded-full font-serif tracking-widest text-xs uppercase text-center">
+                        Book a Cozy Spot
+                    </a>
+                    <a href="#menu" class="px-8 py-4 border border-cafe-dark/20 text-cafe-dark hover:border-cafe-accent hover:text-cafe-accent transition-all duration-300 rounded-full font-serif tracking-widest text-xs uppercase text-center">
+                        Explore Curation
+                    </a>
+                </div>
+
+                <!-- Hero stats/vibes -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-cafe-accent/20">
+                    <div>
+                        <span class="block font-serif text-2xl font-semibold text-cafe-accent">01</span>
+                        <span class="text-[10px] uppercase tracking-wider text-cafe-muted">Hand Picked Bean</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl font-semibold text-cafe-accent">45 dB</span>
+                        <span class="text-[10px] uppercase tracking-wider text-cafe-muted">Peaceful Silence</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl font-semibold text-cafe-accent">100%</span>
+                        <span class="text-[10px] uppercase tracking-wider text-cafe-muted">Sensory Healing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image Frame (Premium overlapping style) -->
+            <div class="lg:col-span-5 relative flex justify-center animate-fade-in">
+                <!-- Rotate Accent Frame -->
+                <div class="absolute top-8 left-8 w-full h-full border border-cafe-accent/30 rounded-2xl transform rotate-3 -z-10"></div>
+                <!-- Main Image wrapper -->
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-cafe-bg w-full aspect-[4/5] max-w-md">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800" 
+                         alt="Cafe interior drip coffee" 
+                         class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700">
+                    <!-- Overlaid floating label -->
+                    <div class="absolute bottom-6 left-6 bg-cafe-dark/90 backdrop-blur-md text-cafe-bg p-5 rounded-xl border border-cafe-accent/20 max-w-[260px]">
+                        <p class="text-[10px] tracking-widest text-cafe-accent uppercase mb-1 font-serif">Today's Brew</p>
+                        <h4 class="font-serif text-sm font-semibold text-white">과테말라 와이칸 게이샤 워시드</h4>
+                        <p class="text-[11px] text-cafe-bg/60 mt-1 line-clamp-2 leading-relaxed">자스민의 은은한 꽃향과 청사과의 투명한 산미가 만드는 고요한 한 잔.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="about" class="py-24 bg-cafe-light/40 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+                <span class="text-xs uppercase tracking-[0.4em] text-cafe-accent font-semibold">Our Philosophy</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-light">시간이 느리게 흐르는 곳</h2>
+                <div class="h-0.5 w-16 bg-cafe-accent/60 mx-auto mt-4"></div>
+                <p class="text-cafe-muted text-sm md:text-base leading-relaxed pt-2">
+                    빠른 일상에 쉼표가 되어주는 '정적'만의 3가지 핵심 철학을 소개합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Philosophy Item 1 -->
+                <div class="bg-cafe-bg p-10 rounded-2xl shadow-sm border border-cafe-accent/10 hover:shadow-xl hover:border-cafe-accent/30 transition-all duration-300 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 rounded-full bg-cafe-light flex items-center justify-center text-cafe-accent text-xl mb-6 group-hover:bg-cafe-accent group-hover:text-cafe-bg transition-all duration-300">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium mb-4">느린 추출 (Slow Brew)</h3>
+                    <p class="text-cafe-muted text-sm leading-relaxed font-light">
+                        한 잔의 에스프레소가 온전한 향을 뿜어낼 때까지 원두 고유의 성질을 연구하여 최적화된 저압 및 저온 드립 과정을 거쳐 추출합니다.
+                    </p>
+                </div>
+
+                <!-- Philosophy Item 2 -->
+                <div class="bg-cafe-bg p-10 rounded-2xl shadow-sm border border-cafe-accent/10 hover:shadow-xl hover:border-cafe-accent/30 transition-all duration-300 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 rounded-full bg-cafe-light flex items-center justify-center text-cafe-accent text-xl mb-6 group-hover:bg-cafe-accent group-hover:text-cafe-bg transition-all duration-300">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium mb-4">공간의 정적 (Acoustic Silence)</h3>
+                    <p class="text-cafe-muted text-sm leading-relaxed font-light">
+                        음향 흡음 디자인을 적용하여 다른 테이블의 대화소리가 섞이지 않고, 오로지 흘러나오는 어쿠스틱 음악과 빗소리만이 귀에 머뭅니다.
+                    </p>
+                </div>
+
+                <!-- Philosophy Item 3 -->
+                <div class="bg-cafe-bg p-10 rounded-2xl shadow-sm border border-cafe-accent/10 hover:shadow-xl hover:border-cafe-accent/30 transition-all duration-300 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 rounded-full bg-cafe-light flex items-center justify-center text-cafe-accent text-xl mb-6 group-hover:bg-cafe-accent group-hover:text-cafe-bg transition-all duration-300">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium mb-4">맞춤형 큐레이션 (Curation)</h3>
+                    <p class="text-cafe-muted text-sm leading-relaxed font-light">
+                        매달 새롭게 바뀌는 커피 플레이버 노트를 시각화하여 개인의 분위기와 기분 상태에 꼭 들어맞는 커피 페어링을 제안해 드립니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Menu Section -->
+    <section id="menu" class="py-24 bg-cafe-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+                <span class="text-xs uppercase tracking-[0.4em] text-cafe-accent font-semibold">Taste the Stillness</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-light">정적 시그니처 메뉴</h2>
+                <div class="h-0.5 w-16 bg-cafe-accent/60 mx-auto mt-4"></div>
+                <p class="text-cafe-muted text-sm md:text-base leading-relaxed pt-2">
+                    향의 잔상이 길게 머무는 '정적'의 예술적인 메뉴 리스트입니다.
+                </p>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Card 1 -->
+                <div class="bg-cafe-bg rounded-2xl overflow-hidden border border-cafe-accent/15 hover:shadow-2xl transition-all duration-500 group flex flex-col">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1510972527409-cef190317417?auto=format&fit=crop&q=80&w=600" 
+                             alt="Signature Einspänner" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-750">
+                        <span class="absolute top-4 left-4 bg-cafe-accent text-cafe-bg text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-full font-serif font-bold">Best Signature</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-3">
+                                <h3 class="font-serif text-xl font-medium group-hover:text-cafe-accent transition-colors">아인슈페너 '스틸니스'</h3>
+                                <span class="font-serif text-cafe-accent font-semibold">8.5</span>
+                            </div>
+                            <p class="text-cafe-muted text-xs leading-relaxed font-light mb-4">
+                                콜드 브루 베이스 위에 가볍게 얹어낸 소금 크림. 정적으로 가득 찬 바다의 쌉싸름함과 부드러움을 표현했습니다.
+                            </p>
+                        </div>
+                        <div class="border-t border-cafe-light pt-4 flex justify-between items-center text-[11px] text-cafe-muted uppercase tracking-wider">
+                            <span>Salt Cream, Cold Brew</span>
+                            <span>Sweet & Salty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Card 2 -->
+                <div class="bg-cafe-bg rounded-2xl overflow-hidden border border-cafe-accent/15 hover:shadow-2xl transition-all duration-500 group flex flex-col">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=600" 
+                             alt="Hand Drip Coffee" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-750">
+                        <span class="absolute top-4 left-4 bg-cafe-dark text-cafe-bg text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-full font-serif font-bold">Limited Brew</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-3">
+                                <h3 class="font-serif text-xl font-medium group-hover:text-cafe-accent transition-colors">싱글 오리진 드립 커피</h3>
+                                <span class="font-serif text-cafe-accent font-semibold">9.0</span>
+                            </div>
+                            <p class="text-cafe-muted text-xs leading-relaxed font-light mb-4">
+                                파나마 에스메랄다 게이샤. 한 모금 들이키는 순간 자스민과 청사과의 투명한 산미가 극상의 우아함을 자아냅니다.
+                            </p>
+                        </div>
+                        <div class="border-t border-cafe-light pt-4 flex justify-between items-center text-[11px] text-cafe-muted uppercase tracking-wider">
+                            <span>Panama Geisha, Filtered</span>
+                            <span>Floral & Clean</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Card 3 -->
+                <div class="bg-cafe-bg rounded-2xl overflow-hidden border border-cafe-accent/15 hover:shadow-2xl transition-all duration-500 group flex flex-col">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=600" 
+                             alt="Handmade Dessert" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-750">
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-3">
+                                <h3 class="font-serif text-xl font-medium group-hover:text-cafe-accent transition-colors">말차 가나슈 모나카 테린느</h3>
+                                <span class="font-serif text-cafe-accent font-semibold">7.5</span>
+                            </div>
+                            <p class="text-cafe-muted text-xs leading-relaxed font-light mb-4">
+                                보성 유기농 말차와 벨기에 화이트 초콜릿의 아주 진한 크림 페어링. 고소한 수제 찹쌀 모나카 쉘과 어우러집니다.
+                            </p>
+                        </div>
+                        <div class="border-t border-cafe-light pt-4 flex justify-between items-center text-[11px] text-cafe-muted uppercase tracking-wider">
+                            <span>Matcha, Chocolate, Monaka</span>
+                            <span>Deep & Rich Sweet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Taste Curation Quiz -->
+    <section id="taste-quiz" class="py-24 bg-cafe-light/30 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-cafe-bg p-8 md:p-14 rounded-3xl shadow-xl border border-cafe-accent/20 relative overflow-hidden">
+                <!-- Background Glow -->
+                <div class="absolute -right-20 -bottom-20 w-60 h-60 rounded-full bg-cafe-accent/10 filter blur-2xl"></div>
+
+                <div class="text-center space-y-4 mb-10">
+                    <span class="text-xs uppercase tracking-[0.4em] text-cafe-accent font-semibold">Coffee Curation</span>
+                    <h2 class="font-serif text-2xl md:text-4xl font-light">나의 커피 '정적 노트' 탐색기</h2>
+                    <p class="text-cafe-muted text-xs md:text-sm">현재 당신의 분위기와 감성에 딱 맞는 완벽한 한 잔을 찾아보세요.</p>
+                </div>
+
+                <!-- Quiz Interactive Container -->
+                <div id="quizContainer" class="space-y-8">
+                    <!-- Step 1: Mood Preference -->
+                    <div id="quizStep1" class="space-y-6">
+                        <p class="text-center font-serif text-lg font-medium text-cafe-dark/90">Q1. 지금 이 순간, 당신에게 필요한 쉼의 분위기는?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+                            <button onclick="selectAnswer('q1', 'deep')" class="p-4 border border-cafe-accent/20 rounded-xl hover:bg-cafe-accent hover:text-white transition-all text-sm font-medium focus:outline-none flex items-center justify-between group">
+                                <span>차분하게 깊은 사색에 잠기기</span>
+                                <i class="fa-solid fa-moon text-cafe-accent group-hover:text-white"></i>
+                            </button>
+                            <button onclick="selectAnswer('q1', 'fresh')" class="p-4 border border-cafe-accent/20 rounded-xl hover:bg-cafe-accent hover:text-white transition-all text-sm font-medium focus:outline-none flex items-center justify-between group">
+                                <span>생기를 채워주는 맑고 싱그러운 휴식</span>
+                                <i class="fa-solid fa-sun text-cafe-accent group-hover:text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Taste Preference (Initially Hidden) -->
+                    <div id="quizStep2" class="space-y-6 hidden">
+                        <p class="text-center font-serif text-lg font-medium text-cafe-dark/90">Q2. 커피를 마실 때 가장 선호하는 감각은?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+                            <button onclick="selectAnswer('q2', 'nutty')" class="p-4 border border-cafe-accent/20 rounded-xl hover:bg-cafe-accent hover:text-white transition-all text-sm font-medium focus:outline-none flex items-center justify-between group">
+                                <span>고소함, 다크 초콜릿, 묵직한 바디감</span>
+                                <i class="fa-solid fa-seedling text-cafe-accent group-hover:text-white"></i>
+                            </button>
+                            <button onclick="selectAnswer('q2', 'floral')" class="p-4 border border-cafe-accent/20 rounded-xl hover:bg-cafe-accent hover:text-white transition-all text-sm font-medium focus:outline-none flex items-center justify-between group">
+                                <span>산뜻함, 은은한 꽃향기, 섬세한 과일향</span>
+                                <i class="fa-solid fa-wind text-cafe-accent group-hover:text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Result (Initially Hidden) -->
+                    <div id="quizResult" class="hidden text-center space-y-6 animate-fade-in">
+                        <div class="w-20 h-20 rounded-full bg-cafe-accent/10 flex items-center justify-center text-cafe-accent text-3xl mx-auto mb-4">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-[0.3em] text-cafe-accent font-bold">Recommended for You</span>
+                        <h3 id="resultTitle" class="font-serif text-2xl md:text-3xl font-semibold text-cafe-dark">결과 타이틀</h3>
+                        <p id="resultDesc" class="text-cafe-muted text-sm leading-relaxed max-w-md mx-auto font-light">
+                            결과 상세 정보 로드중...
+                        </p>
+                        <div class="p-4 bg-cafe-light rounded-xl max-w-md mx-auto text-xs text-cafe-dark/80 flex justify-around font-serif">
+                            <div>
+                                <span class="block text-cafe-accent text-[9px] uppercase tracking-wider">Aroma</span>
+                                <span id="statAroma">★★★★★</span>
+                            </div>
+                            <div>
+                                <span class="block text-cafe-accent text-[9px] uppercase tracking-wider">Acid</span>
+                                <span id="statAcid">★★☆☆☆</span>
+                            </div>
+                            <div>
+                                <span class="block text-cafe-accent text-[9px] uppercase tracking-wider">Body</span>
+                                <span id="statBody">★★★★☆</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center space-x-4 pt-4">
+                            <button onclick="resetQuiz()" class="text-xs uppercase tracking-wider text-cafe-accent hover:text-cafe-dark font-medium transition-colors">다시 추천 받기</button>
+                            <a href="#reservation" class="px-6 py-3 bg-cafe-dark text-cafe-bg rounded-full text-xs font-serif tracking-widest hover:bg-cafe-accent hover:text-white transition-colors">이 음료와 테이블 예약하기</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cafe Space Gallery Section -->
+    <section id="space" class="py-24 bg-cafe-bg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+                <span class="text-xs uppercase tracking-[0.4em] text-cafe-accent font-semibold">Our Scenic Quietness</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-light">정적의 공간적 감각</h2>
+                <div class="h-0.5 w-16 bg-cafe-accent/60 mx-auto mt-4"></div>
+                <p class="text-cafe-muted text-sm md:text-base leading-relaxed pt-2">
+                    따스한 조명과 나무의 온기, 그리고 마음을 가다듬어 주는 고요한 자연광을 담았습니다.
+                </p>
+            </div>
+
+            <!-- Beautiful Alternating Layout for Space Showcase -->
+            <div class="space-y-20">
+                <!-- Row 1 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 relative group overflow-hidden rounded-2xl shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=900" 
+                             alt="Quiet window side seat" 
+                             class="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-serif tracking-widest text-cafe-accent uppercase">Spot 01</span>
+                        <h3 class="font-serif text-2xl md:text-3xl font-light">창문가 정원 책방 (Garden View Reading Nook)</h3>
+                        <p class="text-cafe-muted text-sm leading-relaxed font-light">
+                            작은 대나무 숲을 바라보며 사각거리는 자연을 등지고 나만의 독서를 시작해 보세요. 모든 책상에는 펜과 아날로그 감성의 원목 필사 노트가 구비되어 있습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 order-2 lg:order-1 space-y-6">
+                        <span class="text-xs font-serif tracking-widest text-cafe-accent uppercase">Spot 02</span>
+                        <h3 class="font-serif text-2xl md:text-3xl font-light">바 아뜰리에 (The Brewing Bar)</h3>
+                        <p class="text-cafe-muted text-sm leading-relaxed font-light">
+                            바리스타가 직접 필터로 천천히 커피를 내리는 전 과정을 오감으로 경험할 수 있는 공간입니다. 에스프레소의 추출음과 아로마의 안개를 코앞에서 만끽하세요.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 order-1 lg:order-2 relative group overflow-hidden rounded-2xl shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=80&w=900" 
+                             alt="Minimal Espresso Bar" 
+                             class="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking / Reservation Section -->
+    <section id="reservation" class="py-24 bg-cafe-light/20 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-xs uppercase tracking-[0.4em] text-cafe-accent font-semibold">Make a Booking</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-light">고요함을 예약하기</h2>
+                <div class="h-0.5 w-16 bg-cafe-accent/60 mx-auto mt-4"></div>
+                <p class="text-cafe-muted text-xs md:text-sm">
+                    오직 하루 소규모 한정 인원만 예약 가능한 '정적'의 시그니처 프라이빗 테이블과 테이스팅 코스를 예약하세요.
+                </p>
+            </div>
+
+            <div class="bg-cafe-bg rounded-3xl p-8 md:p-14 shadow-2xl border border-cafe-accent/15">
+                <form id="bookingForm" onsubmit="handleBooking(event)" class="space-y-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Name -->
+                        <div class="space-y-2">
+                            <label for="name" class="block text-xs font-serif tracking-wider uppercase text-cafe-muted">예약자 성함</label>
+                            <input type="text" id="name" required class="w-full bg-cafe-light/50 border border-cafe-accent/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cafe-accent focus:bg-white transition-all text-cafe-dark" placeholder="홍길동">
+                        </div>
+                        <!-- Phone -->
+                        <div class="space-y-2">
+                            <label for="phone" class="block text-xs font-serif tracking-wider uppercase text-cafe-muted">연락처</label>
+                            <input type="tel" id="phone" required class="w-full bg-cafe-light/50 border border-cafe-accent/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cafe-accent focus:bg-white transition-all text-cafe-dark" placeholder="010-0000-0000">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <!-- Date -->
+                        <div class="space-y-2">
+                            <label for="date" class="block text-xs font-serif tracking-wider uppercase text-cafe-muted">예약 일자</label>
+                            <input type="date" id="date" required class="w-full bg-cafe-light/50 border border-cafe-accent/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cafe-accent focus:bg-white transition-all text-cafe-dark">
+                        </div>
+                        <!-- Time -->
+                        <div class="space-y-2">
+                            <label for="time" class="block text-xs font-serif tracking-wider uppercase text-cafe-muted">예약 시간</label>
+                            <select id="time" required class="w-full bg-cafe-light/50 border border-cafe-accent/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cafe-accent focus:bg-white transition-all text-cafe-dark">
+                                <option value="12:00">12:00 (오픈 테이스팅)</option>
+                                <option value="14:00">14:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="18:00">18:00 (노을 코스)</option>
+                                <option value="20:00">20:00 (정적 야간 세션)</option>
+                            </select>
+                        </div>
+                        <!-- Space Selection -->
+                        <div class="space-y-2">
+                            <label for="seat" class="block text-xs font-serif tracking-wider uppercase text-cafe-muted">희망 공간</label>
+                            <select id="seat" required class="w-full bg-cafe-light/50 border border-cafe-accent/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cafe-accent focus:bg-white transition-all text-cafe-dark">
+                                <option value="garden">정원 필사 책방 (1인)</option>
+                                <option value="bar">바 아뜰리에 바리스타 코너 (1-2인)</option>
+                                <option value="course">시그니처 드립 페어링 코스 (테이블)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="notes" class="block text-xs font-serif tracking-wider uppercase text-cafe-muted">특별 요청 사항 (선택)</label>
+                        <textarea id="notes" class="w-full bg-cafe-light/50 border border-cafe-accent/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cafe-accent focus:bg-white transition-all text-cafe-dark h-28" placeholder="알레르기 여부, 선호하는 도서 장르 등 편안한 쉼을 위해 미리 알면 좋을 내용을 남겨주세요."></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-cafe-dark text-cafe-bg hover:bg-cafe-accent hover:shadow-2xl text-xs uppercase tracking-widest font-serif font-semibold py-4 rounded-xl transition-all duration-300">
+                        고요한 시간 예약하기 (Confirm Spot)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification (Elegant message box replacing alerts) -->
+    <div id="toast" class="fixed top-10 left-1/2 transform -translate-x-1/2 -translate-y-20 opacity-0 z-50 bg-cafe-dark text-cafe-bg px-6 py-4 rounded-xl border border-cafe-accent shadow-2xl flex items-center space-x-3 transition-all duration-500">
+        <i class="fa-solid fa-leaf text-cafe-accent"></i>
+        <span id="toastMessage" class="text-xs tracking-wider">예약이 안전하게 접수되었습니다.</span>
+    </div>
+
+    <!-- Footer / Location -->
+    <footer class="bg-cafe-dark text-cafe-bg/90 pt-20 pb-10 border-t border-cafe-accent/20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
+            <!-- Brand Column -->
+            <div class="md:col-span-5 space-y-6">
+                <a href="#" class="font-serif tracking-[0.3em] text-2xl font-bold text-cafe-bg block">
+                    JUNGJEOK
+                    <span class="block text-[10px] tracking-[0.6em] font-sans text-cafe-accent mt-0.5">정 적</span>
+                </a>
+                <p class="text-cafe-bg/60 text-xs md:text-sm leading-relaxed max-w-sm font-light">
+                    바쁜 사회적 소음에서 벗어나 영혼의 조율을 위해 마련된 고품격 슬로우 커피 공간, 카페 정적입니다.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-cafe-bg/20 flex items-center justify-center text-cafe-bg hover:text-cafe-accent hover:border-cafe-accent transition-all duration-300"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-cafe-bg/20 flex items-center justify-center text-cafe-bg hover:text-cafe-accent hover:border-cafe-accent transition-all duration-300"><i class="fa-solid fa-blog"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-cafe-bg/20 flex items-center justify-center text-cafe-bg hover:text-cafe-accent hover:border-cafe-accent transition-all duration-300"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Operating Hours & Contact -->
+            <div class="md:col-span-3 space-y-6">
+                <h4 class="font-serif text-sm tracking-widest text-cafe-accent uppercase">Hour & Contact</h4>
+                <ul class="space-y-3 text-xs text-cafe-bg/70 leading-relaxed font-light">
+                    <li><strong class="text-cafe-bg">수요일 — 일요일:</strong> 12:00 - 22:00</li>
+                    <li><strong class="text-cafe-bg">월요일, 화요일:</strong> 정기 정비 (휴무)</li>
+                    <li class="pt-2"><strong class="text-cafe-bg">Tel:</strong> 02-1234-5678</li>
+                    <li><strong class="text-cafe-bg">Address:</strong> 서울특별시 성동구 성수이로 12길 '정적 빌딩' 2층</li>
+                </ul>
+            </div>
+
+            <!-- Styled Map Placement -->
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="font-serif text-sm tracking-widest text-cafe-accent uppercase">Location Map</h4>
+                <!-- Aesthetic Mock Map -->
+                <div class="relative w-full h-40 bg-cafe-light/10 rounded-xl overflow-hidden border border-cafe-accent/20 flex items-center justify-center group">
+                    <div class="absolute inset-0 bg-cover bg-center filter grayscale contrast-125 opacity-40" style="background-image: url('https://placehold.co/600x400/221D1A/FAF8F5?text=Aesthetic+Minimal+Map');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-cafe-dark to-transparent"></div>
+                    <div class="relative z-10 text-center space-y-2 p-4">
+                        <i class="fa-solid fa-location-dot text-cafe-accent text-2xl animate-bounce"></i>
+                        <p class="text-[11px] font-semibold text-cafe-bg">성수역 3번 출구 도보 5분 거리</p>
+                        <p class="text-[9px] text-cafe-bg/50">지하 주차 및 발레 파킹 서비스 가능</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-cafe-accent/10 pt-8 flex flex-col sm:flex-row justify-between items-center text-[10px] text-cafe-bg/40 tracking-wider">
+            <p>&copy; 2026 Café Jungjeok. All rights reserved.</p>
+            <p>Designed for Ultimate Peacefulness</p>
+        </div>
+    </footer>
+
+    <script>
+        /* Mobile Menu Control */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const isHidden = menu.classList.contains('hidden');
+            const bar1 = document.getElementById('bar1');
+            const bar2 = document.getElementById('bar2');
+            const bar3 = document.getElementById('bar3');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                bar1.style.transform = 'translateY(9px) rotate(45deg)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'translateY(-9px) rotate(-45deg)';
+            } else {
+                menu.classList.remove('flex');
+                menu.classList.add('hidden');
+                bar1.style.transform = 'none';
+                bar2.style.opacity = '1';
+                bar3.style.transform = 'none';
+            }
+        }
+
+        /* -------------------------------------------------------------
+           Web Audio API Cozy Ambient Sound Engine (Rain + Crackling)
+           ------------------------------------------------------------- */
+        let audioCtx;
+        let rainNode;
+        let crackleInterval;
+        let isAmbientPlaying = false;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toastMessage');
+            msgSpan.innerText = message;
+            
+            // Pop up
+            toast.classList.remove('opacity-0', '-translate-y-20');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            // Hide after 4s
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-20');
+            }, 4000);
+        }
+
+        function createRainSound() {
+            // White noise buffer for rain sound simulation
+            const bufferSize = 2 * audioCtx.sampleRate;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+            whiteNoise.loop = true;
+
+            // Lowpass Filter for cozy, deep sound
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 850; // Muffles the rain to cozy inside room vibe
+
+            // Soft constant hum
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(0.04, audioCtx.currentTime); // Very subtle, soothing
+
+            whiteNoise.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            whiteNoise.start();
+            return whiteNoise;
+        }
+
+        function startFireCracking() {
+            // Play little pops dynamically to mimic wood fire crackle
+            crackleInterval = setInterval(() => {
+                if (!audioCtx || audioCtx.state === 'suspended') return;
+                
+                // Random crackle pops
+                if (Math.random() > 0.6) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(Math.random() * 100 + 30, audioCtx.currentTime); // low click
+                    
+                    gain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.15);
+                }
+            }, 120);
+        }
+
+        function toggleAmbient() {
+            if (!audioCtx) {
+                // Initialize Web Audio
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const playIcon = document.getElementById('playIcon');
+            const statusText = document.getElementById('ambientStatus');
+            const visualizer = document.getElementById('visualizer');
+
+            if (!isAmbientPlaying) {
+                // Resume Audio Context if suspended (iOS/Chrome restriction)
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                rainNode = createRainSound();
+                startFireCracking();
+                isAmbientPlaying = true;
+
+                playIcon.className = "fa-solid fa-pause text-xs text-cafe-dark";
+                statusText.innerText = "Sound On";
+                visualizer.classList.remove('hidden');
+                visualizer.classList.add('flex');
+                
+                showToast("고요한 빗소리와 화롯가 소리 앰비언트가 재생됩니다.");
+            } else {
+                if (rainNode) {
+                    try { rainNode.stop(); } catch(e) {}
+                }
+                clearInterval(crackleInterval);
+                isAmbientPlaying = false;
+
+                playIcon.className = "fa-solid fa-play text-xs text-cafe-dark";
+                statusText.innerText = "Sound Off";
+                visualizer.classList.remove('flex');
+                visualizer.classList.add('hidden');
+                
+                showToast("앰비언트가 일시정지 되었습니다.");
+            }
+        }
+
+        /* -------------------------------------------------------------
+           Personal Taste Curation Quiz Logic
+           ------------------------------------------------------------- */
+        let quizAnswers = {
+            q1: '',
+            q2: ''
+        };
+
+        const coffeeRecommendations = {
+            'deep_nutty': {
+                title: "브라질 다테하 스위트 엘로우 시그니처",
+                desc: "진한 다크 카카오와 캐슈넛의 중후한 고소함이 사색에 최적화된 정적을 선사합니다. 묵직하고 잔향이 깊게 흐릅니다.",
+                stats: { aroma: "★★★★☆", acid: "★☆☆☆☆", body: "★★★★★" }
+            },
+            'deep_floral': {
+                title: "에티오피아 예가체프 아리차 스페셜 G1",
+                desc: "잘 익은 밤하늘에 핀 베르가못과 허브 아로마의 세련된 조화. 조용히 눈을 감고 은은하게 올라오는 자스민 티의 감각을 느껴보세요.",
+                stats: { aroma: "★★★★★", acid: "★★★☆☆", body: "★★★☆☆" }
+            },
+            'fresh_nutty': {
+                title: "과테말라 아티틀란 원두 드립 에스프레소",
+                desc: "구운 아몬드의 감칠맛과 기분 좋은 달콤한 버터스카치의 조화. 맑게 정신을 깨워주는 든든한 일상의 지원군이 됩니다.",
+                stats: { aroma: "★★★★☆", acid: "★★☆☆☆", body: "★★★★☆" }
+            },
+            'fresh_floral': {
+                title: "콜롬비아 엘 파라이소 리치 피치",
+                desc: "마시는 순간 복숭아와 리치 주스의 상큼하고 청량한 향이 퍼집니다. 가볍고 맑은 아침의 정원에 서 있는 듯한 싱그러움을 선사합니다.",
+                stats: { aroma: "★★★★★", acid: "★★★★★", body: "★★☆☆☆" }
+            }
+        };
+
+        function selectAnswer(question, value) {
+            quizAnswers[question] = value;
+
+            if (question === 'q1') {
+                document.getElementById('quizStep1').classList.add('hidden');
+                document.getElementById('quizStep2').classList.remove('hidden');
+            } else if (question === 'q2') {
+                document.getElementById('quizStep2').classList.add('hidden');
+                
+                // Match curation key
+                const matchKey = `${quizAnswers.q1}_${quizAnswers.q2}`;
+                const matchedMatch = coffeeRecommendations[matchKey] || coffeeRecommendations['deep_nutty'];
+                
+                // Load results
+                document.getElementById('resultTitle').innerText = matchedMatch.title;
+                document.getElementById('resultDesc').innerText = matchedMatch.desc;
+                document.getElementById('statAroma').innerText = matchedMatch.stats.aroma;
+                document.getElementById('statAcid').innerText = matchedMatch.stats.acid;
+                document.getElementById('statBody').innerText = matchedMatch.stats.body;
+                
+                // Show results panel
+                document.getElementById('quizResult').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            quizAnswers = { q1: '', q2: '' };
+            document.getElementById('quizResult').classList.add('hidden');
+            document.getElementById('quizStep1').classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------
+           Booking Form Submission Handler
+           ------------------------------------------------------------- */
+        function handleBooking(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const seat = document.getElementById('seat').options[document.getElementById('seat').selectedIndex].text;
+
+            // Success feedback toast (Never use direct alert blocks as requested)
+            showToast(`${name}님, ${date}일 ${time} [${seat}] 예약이 완료되었습니다. 카카오 알림톡을 확인해 주세요.`);
+            
+            // Clear inputs elegantly
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Default Date Setting to Today
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+        });
+    </script>
+</body>
+</html>
